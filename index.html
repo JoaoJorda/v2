@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Personal Organizer em 7 Dias</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #2d3436;
+            overflow-x: hidden;
+        }
+
+        .ticker-tape {
+            background: linear-gradient(90deg, #2d3436 0%, #4a0e4e 25%, #6b1f5c 50%, #4a0e4e 75%, #2d3436 100%);
+            color: #ffd700;
+            padding: 12px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .ticker-content {
+            display: flex;
+            animation: scroll 25s linear infinite;
+            white-space: nowrap;
+        }
+
+        .ticker-item {
+            padding: 0 60px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+            padding: 100px 20px 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .badge {
+            background: linear-gradient(135deg, #d81b60 0%, #c2185b 100%);
+            color: white;
+            padding: 10px 30px;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 2s ease-in-out infinite;
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.4);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(216, 27, 96, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 40px rgba(216, 27, 96, 0.6); }
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #4a0e4e;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #2d3436;
+            margin-bottom: 30px;
+            line-height: 1.3;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        h1 .highlight {
+            color: #d81b60;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background: rgba(216, 27, 96, 0.2);
+            z-index: -1;
+            transform: skewX(-12deg);
+        }
+
+        .hero-text {
+            font-size: 20px;
+            color: #4a0e4e;
+            margin-bottom: 50px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 22px 60px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 35px rgba(39, 174, 96, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(39, 174, 96, 0.6);
+        }
+
+        .section {
+            padding: 100px 20px;
+            position: relative;
+        }
+
+        .section-dark {
+            background: linear-gradient(135deg, #2d3436 0%, #4a0e4e 50%, #6b1f5c 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-dark::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(216, 27, 96, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .section-light {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            font-size: 42px;
+            margin-bottom: 60px;
+            text-align: center;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-dark h2 {
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d81b60, #ffd700);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(216, 27, 96, 0.2);
+            border-color: rgba(216, 27, 96, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 25px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-card:hover .feature-icon {
+            animation: bounce 0.6s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2d3436;
+            line-height: 1.4;
+        }
+
+        .feature-card p {
+            color: #636e72;
+            line-height: 1.8;
+        }
+
+        .objection-item {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid #ffd700;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .objection-item:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(10px);
+            border-left-width: 8px;
+        }
+
+        .objection-title {
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #ffd700;
+            font-size: 18px;
+        }
+
+        .bonus-list {
+            background: white;
+            padding: 50px 45px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            max-width: 900px;
+            margin: 0 auto;
+            border: 3px solid #f8f9fa;
+        }
+
+        .bonus-item {
+            padding: 20px 0;
+            border-bottom: 2px solid #f1f3f5;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .bonus-item:last-child {
+            border-bottom: none;
+        }
+
+        .bonus-item:hover {
+            padding-left: 10px;
+        }
+
+        .bonus-icon {
+            color: #27ae60;
+            margin-right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .bonus-item span:last-child {
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .module-list {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .module-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px 30px;
+            margin-bottom: 18px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .module-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(10px);
+        }
+
+        .module-number {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            color: #2d3436;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-right: 25px;
+            flex-shrink: 0;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .module-item span:last-child {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .guarantee-badge {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .guarantee-icon {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: #2d3436;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(255, 215, 0, 0.4);
+            animation: rotate 20s linear infinite;
+            position: relative;
+        }
+
+        .guarantee-icon::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            padding: 10px;
+            background: linear-gradient(45deg, #d81b60, #ffd700, #27ae60, #d81b60);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        .target-list {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .target-item {
+            background: white;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .target-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(216, 27, 96, 0.15);
+            border-left-color: #d81b60;
+        }
+
+        .target-icon {
+            color: #d81b60;
+            margin-right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .target-item span:last-child {
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .final-cta {
+            background: linear-gradient(135deg, #2d3436 0%, #4a0e4e 50%, #6b1f5c 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveBackground 15s linear infinite;
+        }
+
+        .price-comparison {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 700px;
+            margin: 40px auto;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #ff6b6b;
+            font-size: 28px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .new-price {
+            font-size: 72px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 25px 0;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .emphasis-box {
+            max-width: 700px;
+            margin: 50px auto;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .emphasis-box h3 {
+            color: #ffd700;
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 36px; }
+            h2 { font-size: 32px; }
+            .hero { padding: 60px 20px 80px; }
+            .section { padding: 60px 20px; }
+            .new-price { font-size: 56px; }
+            .cta-button { padding: 18px 40px; font-size: 16px; }
+            .features-grid { gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ticker Tape -->
+    <div class="ticker-tape">
+        <div class="ticker-content">
+            <span class="ticker-item">🔥 ACESSO IMEDIATO</span>
+            <span class="ticker-item">✅ GARANTIA</span>
+            <span class="ticker-item">⚡ BLACK WEEK</span>
+            <span class="ticker-item">🎁 OFERTA ESPECIAL</span>
+            <span class="ticker-item">🔥 ACESSO IMEDIATO</span>
+            <span class="ticker-item">✅ GARANTIA</span>
+            <span class="ticker-item">⚡ BLACK WEEK</span>
+            <span class="ticker-item">🎁 OFERTA ESPECIAL</span>
+            <span class="ticker-item">🔥 ACESSO IMEDIATO</span>
+            <span class="ticker-item">✅ GARANTIA</span>
+            <span class="ticker-item">⚡ BLACK WEEK</span>
+            <span class="ticker-item">🎁 OFERTA ESPECIAL</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="logo">🏠 Curso Personal Organizer</div>
+            <div class="badge">🔥 NOVA TURMA LIBERADA</div>
+            <h1>Transforme o Caos em Organização com o <span class="highlight">Método</span> que Traz Funcionalidade para Qualquer Ambiente!</h1>
+            <p class="hero-text">O método simples, rápido e profissional para começar a atender clientes — mesmo sendo iniciante</p>
+        </div>
+    </section>
+
+    <!-- Promessa Principal -->
+    <section class="section">
+        <div class="container">
+            <h2>🔥 Transforme sua habilidade de organizar em um trabalho pago em apenas 7 dias com um método simples, direto e comprovado — mesmo que você esteja começando do zero.</h2>
+            <div style="text-align: center; font-size: 20px; max-width: 900px; margin: 30px auto; line-height: 2;">
+                <p style="font-weight: 600; margin-bottom: 25px;">Sim.</p>
+                <p style="margin-bottom: 25px;">Em 7 dias você aprende o método profissional, cria seu primeiro portfólio e já está pronta para cobrar pelos seus atendimentos.</p>
+                <p style="font-weight: 600; margin-bottom: 15px;">Sem frescura.<br>Sem teoria infinita.</p>
+                <p style="font-weight: 600; color: #d81b60; font-size: 22px;">Só o que realmente funciona no campo — e que gera pagamento no PIX.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quebra de Objeções -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2>🎯 Mesmo que você ache que não consegue...</h2>
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <div class="objection-item">
+                    <div class="objection-title">Mesmo que você ache que "não leva jeito"</div>
+                    <div>→ O método é tão simples e visual que qualquer pessoa consegue aplicar.</div>
+                </div>
+                <div class="objection-item">
+                    <div class="objection-title">Mesmo que você não tenha dinheiro para comprar organizadores</div>
+                    <div>→ Você aprende técnicas profissionais usando o que o cliente já tem em casa.</div>
+                </div>
+                <div class="objection-item">
+                    <div class="objection-title">Mesmo que você nunca tenha organizado a casa de ninguém</div>
+                    <div>→ O método te ensina como montar seu primeiro portfólio em 7 dias.</div>
+                </div>
+                <div class="objection-item">
+                    <div class="objection-title">Mesmo que você seja tímida ou insegura</div>
+                    <div>→ Você recebe scripts prontos para diagnóstico, conversa com clientes e fechamento.</div>
+                </div>
+                <div class="objection-item">
+                    <div class="objection-title">Mesmo que sua casa esteja bagunçada</div>
+                    <div>→ Ela vira seu laboratório e seu primeiro "case" profissional.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O que vai aprender -->
+    <section class="section section-light">
+        <div class="container">
+            <h2>💡 O QUE VOCÊ VAI APRENDER NO MÉTODO</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <div class="feature-title">Técnicas profissionais de organização usadas em atendimentos reais</div>
+                    <p>Sala, entrada, cozinha, quarto, roupas, banheiro e lavanderia.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📸</div>
+                    <div class="feature-title">Como montar um portfólio irresistível em 7 dias</div>
+                    <p>Modelos, ângulos, antes e depois e como editar tudo pelo celular.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <div class="feature-title">Como fazer diagnóstico como uma verdadeira Personal Organizer</div>
+                    <p>Roteiros, perguntas e abordagem que geram confiança instantânea.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <div class="feature-title">Como cobrar mesmo sendo iniciante</div>
+                    <p>Tabela simples de preços + como oferecer seu primeiro atendimento.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <div class="feature-title">Métodos de setorização, categorização e padronização</div>
+                    <p>Para organizar rápido, com estética e mantendo a funcionalidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bônus -->
+    <section class="section">
+        <div class="container">
+            <h2>🎁 VOCÊ TAMBÉM RECEBE (BÔNUS PROFISSIONAIS)</h2>
+            <div class="bonus-list">
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Checklist Profissional de Organização por Ambiente</span>
+                </div>
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Roteiro de Diagnóstico para Primeira Visita</span>
+                </div>
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Guia: Como Cobrar Seu Primeiro Serviço</span>
+                </div>
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Modelo de Portfólio editável</span>
+                </div>
+                <div class="bonus-item">
+                    <span class="bonus-icon">✓</span>
+                    <span>Scripts de Captação para conseguir clientes-teste</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 40px; font-size: 19px; font-style: italic; font-weight: 600; color: #d81b60;">
+                Cada bônus sozinho valeria mais do que o preço do método.
+            </p>
+        </div>
+    </section>
+
+    <!-- Para quem é -->
+    <section class="section section-light">
+        <div class="container">
+            <h2>🌱 PARA QUEM É ESSE MÉTODO</h2>
+            <div class="target-list">
+                <div class="target-item">
+                    <span class="target-icon">●</span>
+                    <span>Para quem quer começar como Personal Organizer</span>
+                </div>
+                <div class="target-item">
+                    <span class="target-icon">●</span>
+                    <span>Para quem quer renda extra organizando casas</span>
+                </div>
+                <div class="target-item">
+                    <span class="target-icon">●</span>
+                    <span>Para quem já organiza, mas não sabe transformar isso em profissão</span>
+                </div>
+                <div class="target-item">
+                    <span class="target-icon">●</span>
+                    <span>Para quem quer aprender um método prático, simples e aplicável</span>
+                </div>
+                <div class="target-item">
+                    <span class="target-icon">●</span>
+                    <span>Para quem quer começar a atender o quanto antes</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estrutura -->
+    <section class="section section-dark">
+        <div class="container">
+            <h2>📌 ESTRUTURA DO MÉTODO EM 9 PARTES</h2>
+            <div class="module-list">
+                <div class="module-item">
+                    <span class="module-number">1</span>
+                    <span>Fundamentos da profissão</span>
+                </div>
+                <div class="module-item">
+                    <span class="module-number">2</span>
+                    <span>Sala e entrada</span>
+                </div>
+                <div class="module-item">
+                    <span class="module-number">3</span>
+                    <span>Documentos e mesa</span>
+                </div>
+                <div class="module-item">
+                    <span class="module-number">4</span>
+                    <span>Quarto</span>
+                </div>
+                <div class="module-item">
+                    <span class="module-number">5</span>
+                    <span>Roupas e acessórios</span>
+                </div>
+                <div class="module-item">
+                    <span class="module-number">6</span>
+                    <span>Cozinha profissional</span>
+                </div>
+                <div class="module-item">
+                    <span class="module-number">7</span>
+                    <span>Banheiro</span>
+                </div>
+                <div class="module-item">
+                    <span class="module-number">8</span>
+                    <span>Lavanderia</span>
+                </div>
+                <div class="module-item">
+                    <span class="module-number">9</span>
+                    <span>Portfólio + captação de clientes</span>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 50px; font-size: 22px; font-weight: 600;">
+                Tudo no formato: rápido, visual e direto ao ponto.
+            </p>
+        </div>
+    </section>
+
+    <!-- Garantia -->
+    <section class="section">
+        <div class="container">
+            <div class="guarantee-badge">
+                <div class="guarantee-icon">🏆</div>
+                <h2>7 DIAS DE GARANTIA</h2>
+                <p style="font-size: 19px; max-width: 800px; margin: 20px auto; line-height: 1.8;">
+                    Estamos <strong>comprometidos com a sua satisfação</strong> e acreditamos totalmente na qualidade do nosso método! Por isso, oferecemos uma <strong>garantia incondicional de 7 dias</strong>.<br><br>
+                    Experimente nosso curso <strong>sem risco</strong>. Se, e não é isso que ocorre, você não ficar <strong>completamente satisfeito</strong>, solicite um reembolso total dentro do período.<br><br>
+                    Não perca tempo — a mudança começa agora!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preço e CTA Final -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>💸 INVESTIMENTO SIMBÓLICO</h2>
+            <p style="font-size: 22px; margin-bottom: 30px; font-weight: 500;">
+                Cursos dessa área custam R$300, R$500 e até R$1.000+.
+            </p>
+            <div class="price-comparison">
+                <div class="old-price">De R$ 300 a R$ 1.000+</div>
+                <div style="font-size: 24px; margin: 20px 0; font-weight: 600;">O método está disponível por:</div>
+                <div class="new-price">R$ 9 a R$ 19</div>
+                <div style="font-size: 18px; color: #ffd700; font-weight: 600;">(acesso vitalício)</div>
+            </div>
+            <div class="emphasis-box">
+                <h3>Por quê tão barato?</h3>
+                <p style="font-size: 19px; line-height: 1.8;">
+                    → Porque minha missão aqui é te colocar no mercado o mais rápido possível.<br>
+                    E para isso, tirar a barreira do preço é essencial.
+                </p>
+            </div>
+            <h2 style="margin: 60px 0 30px;">🚀 CHAMADA PARA AÇÃO</h2>
+            <h3 style="font-size: 28px; margin-bottom: 50px; font-weight: 600; line-height: 1.5;">
+                👉 Comece agora e dê seu primeiro passo como Personal Organizer em 7 dias.<br>
+                <span style="color: #ffd700;">Por menos do que você gasta em um lanche.</span>
+            </h3>
+            <button class="cta-button" onclick="alert('Redirecionar para checkout')">QUERO ACESSAR O MÉTODO AGORA</button>
+        </div>
+    </section>
+
+    <script>
+        // Duplicar o conteúdo do ticker para scroll infinito
+        const tickerContent = document.querySelector('.ticker-content');
+        tickerContent.innerHTML += tickerContent.innerHTML;
+
+        // Smooth scroll para âncoras
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Animação de entrada nos cards quando ficam visíveis
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.6s ease-out';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observar elementos para animação
+        document.querySelectorAll('.feature-card, .objection-item, .bonus-item, .target-item, .module-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html
